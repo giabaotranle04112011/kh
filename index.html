@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tạo Thông Tin Vợ - Pro</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary: #3b82f6;
+        --accent: #60a5fa;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        color: white;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 560px;
+        background: rgba(30, 41, 59, 0.85);
+        backdrop-filter: blur(16px);
+        border-radius: 24px;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+    }
+
+    .header {
+        background: linear-gradient(90deg, var(--primary), #1e40af);
+        padding: 25px;
+        text-align: center;
+        position: relative;
+    }
+
+    .header h1 {
+        font-size: 28px;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .form {
+        padding: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 15px;
+        color: #cbd5e1;
+        font-weight: 500;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px 16px 14px 48px;
+        border: none;
+        border-radius: 14px;
+        background: #1e2937;
+        color: white;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    input:focus {
+        outline: none;
+        background: #334155;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        transform: translateY(-1px);
+    }
+
+    .input-wrapper i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        font-size: 18px;
+    }
+
+    button {
+        width: 100%;
+        padding: 16px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 14px;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-create {
+        background: linear-gradient(90deg, #3b82f6, #2563eb);
+        color: white;
+        margin-bottom: 12px;
+    }
+
+    .btn-create:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-secondary {
+        background: #334155;
+        color: white;
+    }
+
+    .preview {
+        margin: 20px 30px 30px;
+        padding: 20px;
+        background: #0f172a;
+        border-radius: 16px;
+        border: 1px solid #334155;
+        min-height: 280px;
+        font-size: 15px;
+        line-height: 1.8;
+        white-space: pre-line;
+        overflow-y: auto;
+        box-shadow: inset 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .title {
+        color: var(--accent);
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 12px;
+        font-size: 18px;
+    }
+
+    .footer {
+        text-align: center;
+        padding: 15px;
+        color: #64748b;
+        font-size: 13px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📋 Tạo Thông Tin Vợ</h1>
+    </div>
+
+    <div class="form">
+        <div class="form-group">
+            <label><i class="fas fa-user"></i> Họ và tên</label>
+            <div class="input-wrapper">
+                <i class="fas fa-user"></i>
+                <input type="text" id="ten" placeholder="Nguyễn Thị Thu Hà" oninput="updatePreview()">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-cake-candles"></i> Ngày sinh</label>
+            <div class="input-wrapper">
+                <i class="fas fa-cake-candles"></i>
+                <input type="text" id="ngaysinh" placeholder="15/03/1998" oninput="updatePreview()">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-users"></i> Dân tộc</label>
+            <div class="input-wrapper">
+                <i class="fas fa-users"></i>
+                <input type="text" id="dantoc" placeholder="Kinh" oninput="updatePreview()">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-globe"></i> Quốc tịch</label>
+            <div class="input-wrapper">
+                <i class="fas fa-globe"></i>
+                <input type="text" id="quoctich" placeholder="Việt Nam" oninput="updatePreview()">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-briefcase"></i> Nghề nghiệp</label>
+            <div class="input-wrapper">
+                <i class="fas fa-briefcase"></i>
+                <input type="text" id="nghenghiep" placeholder="Giáo viên" oninput="updatePreview()">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-home"></i> Nơi cư trú</label>
+            <div class="input-wrapper">
+                <i class="fas fa-home"></i>
+                <input type="text" id="diachi" placeholder="Số 45, Đường Nguyễn Huệ, TP. Kon Tum" oninput="updatePreview()">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-id-card"></i> Số CCCD / CMND</label>
+            <div class="input-wrapper">
+                <i class="fas fa-id-card"></i>
+                <input type="text" id="cccd" placeholder="012345678901" oninput="updatePreview()">
+            </div>
+        </div>
+
+        <button class="btn-create" onclick="taofile()">
+            <i class="fas fa-file-word"></i> Tạo File Word
+        </button>
+
+        <button class="btn-secondary" onclick="dienMau()">
+            <i class="fas fa-magic"></i> Điền dữ liệu mẫu
+        </button>
+    </div>
+
+    <div class="preview" id="preview">
+        <div class="title">📄 Xem trước tài liệu</div>
+        Nhập thông tin bên trên để xem trước...
+    </div>
+
+    <div class="footer">
+        Tạo tự động • Thiết kế đẹp bởi Grok
+    </div>
+</div>
+
+<script>
+function updatePreview() {
+    const ten = document.getElementById("ten").value.trim() || "Chưa nhập";
+    const ngaysinh = document.getElementById("ngaysinh").value.trim() || "Chưa nhập";
+    const dantoc = document.getElementById("dantoc").value.trim() || "Chưa nhập";
+    const quoctich = document.getElementById("quoctich").value.trim() || "Chưa nhập";
+    const nghenghiep = document.getElementById("nghenghiep").value.trim() || "Chưa nhập";
+    const diachi = document.getElementById("diachi").value.trim() || "Chưa nhập";
+    const cccd = document.getElementById("cccd").value.trim() || "Chưa nhập";
+
+    const today = new Date().toLocaleDateString('vi-VN');
+
+    const previewText = `THÔNG TIN NGƯỜI VỢ
+
+Họ và tên: ${ten}
+Ngày sinh: ${ngaysinh}
+Dân tộc: ${dantoc}
+Quốc tịch: ${quoctich}
+Nghề nghiệp: ${nghenghiep}
+Nơi cư trú: ${diachi}
+Số CCCD/CMND: ${cccd}
+
+────────────────────
+Tài liệu được tạo tự động ngày ${today}`;
+
+    document.getElementById("preview").textContent = previewText;
+}
+
+function taofile() {
+    const ten = document.getElementById("ten").value.trim();
+    if (!ten) {
+        alert("Vui lòng nhập họ và tên!");
+        return;
+    }
+
+    const ngaysinh = document.getElementById("ngaysinh").value.trim();
+    const dantoc = document.getElementById("dantoc").value.trim();
+    const quoctich = document.getElementById("quoctich").value.trim();
+    const nghenghiep = document.getElementById("nghenghiep").value.trim();
+    const diachi = document.getElementById("diachi").value.trim();
+    const cccd = document.getElementById("cccd").value.trim();
+    const today = new Date().toLocaleDateString('vi-VN');
+
+    const htmlContent = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+        <head>
+            <meta charset="UTF-8">
+            <style>
+                body { font-family: 'Times New Roman', serif; margin: 2.5cm; line-height: 1.8; }
+                h1 { text-align: center; color: #1e40af; margin-bottom: 30px; }
+                p { margin-bottom: 12px; }
+                strong { color: #1e40af; }
+            </style>
+        </head>
+        <body>
+            <h1>THÔNG TIN NGƯỜI VỢ</h1>
+            <p><strong>Họ và tên:</strong> ${ten}</p>
+            <p><strong>Ngày sinh:</strong> ${ngaysinh}</p>
+            <p><strong>Dân tộc:</strong> ${dantoc}</p>
+            <p><strong>Quốc tịch:</strong> ${quoctich}</p>
+            <p><strong>Nghề nghiệp:</strong> ${nghenghiep}</p>
+            <p><strong>Nơi cư trú:</strong> ${diachi}</p>
+            <p><strong>Số CCCD/CMND:</strong> ${cccd}</p>
+            <br><br>
+            <p style="text-align: right; margin-top: 50px;">Ngày ${today}</p>
+        </body>
+        </html>`;
+
+    const blob = new Blob([htmlContent], { type: "application/msword" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Thong_Tin_Vo_${ten.replace(/ /g, "_")}.doc`;
+    link.click();
+
+    // Thông báo đẹp
+    const noti = document.createElement("div");
+    noti.style.cssText = `position:fixed;bottom:20px;right:20px;background:#10b981;color:white;padding:15px 20px;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,0.3);z-index:1000;`;
+    noti.textContent = "✅ Đã tạo file Word thành công!";
+    document.body.appendChild(noti);
+    setTimeout(() => noti.remove(), 3000);
+}
+
+function dienMau() {
+    document.getElementById("ten").value = "Nguyễn Thị Thu Hà";
+    document.getElementById("ngaysinh").value = "15/03/1998";
+    document.getElementById("dantoc").value = "Kinh";
+    document.getElementById("quoctich").value = "Việt Nam";
+    document.getElementById("nghenghiep").value = "Giáo viên";
+    document.getElementById("diachi").value = "Số 45, Đường Nguyễn Huệ, TP. Kon Tum";
+    document.getElementById("cccd").value = "012345678901";
+    updatePreview();
+}
+
+// Khởi tạo preview
+updatePreview();
+</script>
+
+</body>
+</html>
